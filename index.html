@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>FFH4X | Liberação</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: radial-gradient(circle at top, #0f2027, #000);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        background: rgba(0,0,0,0.85);
+        border: 2px solid #00ff99;
+        border-radius: 12px;
+        padding: 30px;
+        width: 360px;
+        text-align: center;
+        box-shadow: 0 0 25px #00ff9960;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+        color: #00ff99;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 8px;
+        border: none;
+        background: #00ff99;
+        color: #000;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #00cc77;
+    }
+
+    .loading {
+        display: none;
+        margin-top: 15px;
+        color: #00ff99;
+    }
+
+    .script-box {
+        display: none;
+        text-align: left;
+        background: #000;
+        border: 1px solid #00ff99;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 20px;
+        font-family: monospace;
+        font-size: 13px;
+        color: #00ff99;
+        white-space: pre-wrap;
+    }
+
+    .success {
+        color: #00ff99;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+    <h1>FFH4X</h1>
+    <p>Digite a senha para liberar o painel</p>
+    <input type="password" id="password" placeholder="Senha">
+    <button onclick="checkPassword()">Confirmar</button>
+    <div class="loading" id="loading">Verificando acesso...</div>
+</div>
+
+<div class="box" id="panelBox" style="display:none;">
+    <h1>Acesso Liberado</h1>
+    <div class="success">Script liberado com sucesso ✅</div>
+
+    <div class="script-box" id="scriptBox">
+loadstring(game:HttpGet("https://pastefy.app/lkklRGOH/raw"))()
+    </div>
+
+    <button onclick="copyScript()">Copiar Script</button>
+</div>
+
+<script>
+    const correctPassword = "FFH4XFPS";
+
+    function checkPassword() {
+        const input = document.getElementById("password").value;
+        const loading = document.getElementById("loading");
+
+        if (!input) return;
+
+        loading.style.display = "block";
+
+        setTimeout(() => {
+            loading.style.display = "none";
+
+            if (input === correctPassword) {
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("panelBox").style.display = "block";
+                document.getElementById("scriptBox").style.display = "block";
+            } else {
+                alert("Senha incorreta ❌");
+            }
+        }, 2000);
+    }
+
+    function copyScript() {
+        const text = document.getElementById("scriptBox").innerText;
+        navigator.clipboard.writeText(text);
+        alert("Script copiado 📋");
+    }
+</script>
+
+</body>
+</html>
